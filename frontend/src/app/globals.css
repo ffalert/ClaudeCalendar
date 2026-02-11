@@ -1,0 +1,237 @@
+@import "tailwindcss";
+
+:root {
+  --primary: #3b82f6;
+  --primary-hover: #2563eb;
+  --accent: #f59e0b;
+  --surface: #0f1117;
+  --surface-elevated: #1a1d27;
+  --surface-hover: #252830;
+  --border: #2a2d37;
+  --text-primary: #f1f5f9;
+  --text-secondary: #94a3b8;
+  --text-muted: #64748b;
+  --success: #22c55e;
+  --warning: #f59e0b;
+  --error: #ef4444;
+}
+
+body {
+  background: var(--surface);
+  color: var(--text-primary);
+}
+
+/* Smooth scrollbar */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
+
+/* Kiosk-friendly */
+button, a, [role="button"] {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+.no-select {
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* Animations */
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulse-subtle {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.8; }
+}
+
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.animate-pulse-subtle {
+  animation: pulse-subtle 3s ease-in-out infinite;
+}
+
+.animate-spin-slow {
+  animation: spin-slow 2s linear infinite;
+}
+
+.safe-area-pb {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+/* ===== Voice Orb Animations ===== */
+
+/* Idle breathing glow */
+.voice-orb-idle {
+  animation: voice-breathe 3s ease-in-out infinite;
+  box-shadow: 0 0 0 0 rgba(59, 130, 246, 0);
+}
+
+@keyframes voice-breathe {
+  0%, 100% {
+    box-shadow: 0 0 8px 0 rgba(59, 130, 246, 0.15);
+  }
+  50% {
+    box-shadow: 0 0 16px 4px rgba(59, 130, 246, 0.3);
+  }
+}
+
+/* Listening pulse on small orb button */
+.voice-orb-btn-listening {
+  animation: voice-btn-pulse 1s ease-in-out infinite;
+}
+
+@keyframes voice-btn-pulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.4);
+    transform: scale(1.1);
+  }
+  50% {
+    box-shadow: 0 0 20px 8px rgba(239, 68, 68, 0.2);
+    transform: scale(1.15);
+  }
+}
+
+/* Processing spin border on small orb */
+.voice-orb-btn-processing {
+  animation: voice-btn-spin 1.5s linear infinite;
+  background: conic-gradient(from 0deg, var(--primary), var(--primary-hover), var(--primary));
+}
+
+@keyframes voice-btn-spin {
+  from { filter: hue-rotate(0deg); }
+  to { filter: hue-rotate(360deg); }
+}
+
+/* Speaking gentle pulse on small orb */
+.voice-orb-btn-speaking {
+  animation: voice-btn-speak 2s ease-in-out infinite;
+}
+
+@keyframes voice-btn-speak {
+  0%, 100% {
+    box-shadow: 0 0 8px 0 rgba(34, 197, 94, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 20px 6px rgba(34, 197, 94, 0.15);
+  }
+}
+
+/* ===== Large overlay orb ===== */
+.voice-orb-large {
+  position: relative;
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.voice-orb-inner {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 40% 40%, rgba(59, 130, 246, 0.8), rgba(59, 130, 246, 0.2));
+  transition: background 0.5s ease;
+}
+
+/* Listening: pulsing blue with expanding rings */
+.voice-orb-listening .voice-orb-inner {
+  background: radial-gradient(circle at 40% 40%, rgba(59, 130, 246, 0.9), rgba(59, 130, 246, 0.3));
+  animation: orb-pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes orb-pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.08); }
+}
+
+.voice-ring {
+  position: absolute;
+  inset: -10px;
+  border-radius: 50%;
+  border: 2px solid rgba(59, 130, 246, 0.3);
+  animation: ring-expand 2s ease-out infinite;
+}
+
+.voice-ring-2 { animation-delay: 0.6s; }
+.voice-ring-3 { animation-delay: 1.2s; }
+
+@keyframes ring-expand {
+  0% {
+    transform: scale(1);
+    opacity: 0.6;
+  }
+  100% {
+    transform: scale(1.8);
+    opacity: 0;
+  }
+}
+
+/* Processing: morphing/spinning */
+.voice-orb-processing .voice-orb-inner {
+  background: conic-gradient(from 0deg, rgba(59, 130, 246, 0.9), rgba(139, 92, 246, 0.6), rgba(59, 130, 246, 0.3), rgba(59, 130, 246, 0.9));
+  animation: orb-morph 2s ease-in-out infinite;
+}
+
+@keyframes orb-morph {
+  0% { border-radius: 50%; transform: rotate(0deg) scale(1); }
+  25% { border-radius: 45% 55% 50% 50%; transform: rotate(90deg) scale(1.03); }
+  50% { border-radius: 50% 45% 55% 50%; transform: rotate(180deg) scale(1); }
+  75% { border-radius: 55% 50% 45% 55%; transform: rotate(270deg) scale(1.03); }
+  100% { border-radius: 50%; transform: rotate(360deg) scale(1); }
+}
+
+.voice-spinner {
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  border: 3px solid transparent;
+  border-top-color: rgba(59, 130, 246, 0.6);
+  border-right-color: rgba(139, 92, 246, 0.3);
+  animation: spin-slow 1.2s linear infinite;
+}
+
+/* Speaking: gentle cyan/green pulse */
+.voice-orb-speaking .voice-orb-inner {
+  background: radial-gradient(circle at 40% 40%, rgba(34, 197, 94, 0.7), rgba(6, 182, 212, 0.3));
+  animation: orb-speak 2s ease-in-out infinite;
+}
+
+@keyframes orb-speak {
+  0%, 100% { transform: scale(1); opacity: 0.9; }
+  50% { transform: scale(1.05); opacity: 1; }
+}
+
+/* ===== Voice text animations ===== */
+@keyframes cursor-blink {
+  0%, 50% { opacity: 1; }
+  51%, 100% { opacity: 0; }
+}
+
+.animate-cursor-blink {
+  animation: cursor-blink 1s step-end infinite;
+}
+
+@keyframes voice-fade-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-voice-fade-in {
+  animation: voice-fade-in 0.4s ease-out;
+}
